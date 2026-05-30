@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>JobVault — Jobsite Documentation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:        #0a0b0d;
+  --bg-1:      #111318;
+  --bg-2:      #181b22;
+  --bg-3:      #1f232c;
+  --border:    rgba(255,255,255,.07);
+  --border-2:  rgba(255,255,255,.12);
+  --text:      #f0f2f5;
+  --text-2:    #8b92a5;
+  --text-3:    #555e72;
+  --blue:      #3b82f6;
+  --blue-dim:  rgba(59,130,246,.15);
+  --green:     #10b981;
+  --green-dim: rgba(16,185,129,.12);
+  --red:       #ef4444;
+  --red-dim:   rgba(239,68,68,.12);
+  --r:         10px;
+  --r-sm:      7px;
+  --shadow:    0 1px 2px rgba(0,0,0,.4), 0 4px 16px rgba(0,0,0,.3);
+  --shadow-lg: 0 8px 40px rgba(0,0,0,.5);
+}
+
+body {
+  font-family: 'Geist', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--bg-3); border-radius: 99px; }
+
+/* ── Screens ── */
+.screen { display: none; min-height: 100vh; flex-direction: column; }
+.screen.active { display: flex; }
+
+/* ── Nav ── */
+nav {
+  height: 56px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(10,11,13,.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 24px;
+  position: sticky; top: 0; z-index: 100;
+  flex-shrink: 0;
+}
+.nav-logo {
+  display: flex; align-items: center; gap: 9px;
+  cursor: pointer; user-select: none;
+}
+.nav-logo-mark {
+  width: 30px; height: 30px;
+  background: linear-gradient(135deg, #1d4ed8, #3b82f6);
+  border-radius: 7px;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff;
+  box-shadow: 0 0 0 1px rgba(59,130,246,.3), 0 2px 8px rgba(59,130,246,.2);
+}
+.nav-logo-name { font-weight: 600; font-size: .95rem; letter-spacing: -.01em; }
+.nav-right { display: flex; align-items: center; gap: 10px; }
+.nav-user {
+  font-size: .8rem; color: var(--text-2);
+  padding: 4px 10px;
+  background: var(--bg-2); border: 1px solid var(--border);
+  border-radius: 99px;
+}
+
+/* ── Page ── */
+.page { flex: 1; max-width: 1000px; margin: 0 auto; padding: 36px 24px; width: 100%; }
+
+/* ── Buttons ── */
+.btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 8px 16px;
+  border-radius: var(--r-sm);
+  font-family: 'Geist', sans-serif;
+  font-size: .83rem; font-weight: 500;
+  letter-spacing: -.01em;
+  cursor: pointer; transition: all .15s;
+  border: none; white-space: nowrap;
+  text-decoration: none;
+}
+.btn-primary {
+  background: var(--blue); color: #fff;
+  box-shadow: 0 0 0 1px rgba(59,130,246,.5), 0 2px 8px rgba(59,130,246,.25);
+}
+.btn-primary:hover { background: #2563eb; box-shadow: 0 0 0 1px rgba(59,130,246,.6), 0 4px 16px rgba(59,130,246,.35); }
+.btn-ghost {
+  background: var(--bg-2); color: var(--text-2);
+  border: 1px solid var(--border-2);
+}
+.btn-ghost:hover { background: var(--bg-3); color: var(--text); border-color: rgba(255,255,255,.18); }
+.btn-danger { background: var(--red-dim); color: var(--red); border: 1px solid rgba(239,68,68,.2); }
+.btn-danger:hover { background: rgba(239,68,68,.2); }
+.btn-icon { width: 34px; height: 34px; padding: 0; justify-content: center; }
+
+/* ── Login ── */
+#screen-login {
+  display: none; flex-direction: row;
+}
+#screen-login.active { display: flex; }
+.login-left {
+  flex: 1;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 60px 56px;
+  border-right: 1px solid var(--border);
+  min-width: 0;
+}
+.login-right {
+  flex: 1;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 60px 56px;
+  background: var(--bg-1);
+  position: relative; overflow: hidden;
+  min-width: 0;
+}
+.login-right::before {
+  content: '';
+  position: absolute;
+  width: 480px; height: 480px;
+  background: radial-gradient(circle, rgba(59,130,246,.12) 0%, transparent 70%);
+  top: -100px; right: -100px;
+  pointer-events: none;
+}
+.login-logo { display: flex; align-items: center; gap: 10px; margin-bottom: 48px; }
+.login-logo-mark {
+  width: 36px; height: 36px;
+  background: linear-gradient(135deg, #1d4ed8, #3b82f6);
+  border-radius: 9px;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff;
+  box-shadow: 0 0 0 1px rgba(59,130,246,.4), 0 4px 16px rgba(59,130,246,.2);
+}
+.login-logo-name { font-weight: 700; font-size: 1.1rem; letter-spacing: -.02em; }
+.login-headline {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: 2.2rem; line-height: 1.2; letter-spacing: -.02em;
+  color: var(--text); margin-bottom: 10px;
+}
+.login-sub { font-size: .875rem; color: var(--text-2); margin-bottom: 36px; line-height: 1.6; }
+.login-form { display: flex; flex-direction: column; gap: 14px; }
+.login-hint { font-size: .72rem; color: var(--text-3); margin-top: 14px; text-align: center; }
+.trust-header { margin-bottom: 32px; position: relative; z-index: 1; }
+.trust-header-eyebrow {
+  font-size: .72rem; font-weight: 500; text-transform: uppercase;
+  letter-spacing: .1em; color: var(--blue); margin-bottom: 10px;
+}
+.trust-header-title {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: 1.6rem; line-height: 1.25; letter-spacing: -.01em; color: var(--text);
+}
+.trust-list { display: flex; flex-direction: column; gap: 16px; position: relative; z-index: 1; }
+.trust-item { display: flex; align-items: flex-start; gap: 12px; }
+.trust-icon {
+  width: 32px; height: 32px; flex-shrink: 0;
+  background: var(--blue-dim); border: 1px solid rgba(59,130,246,.2);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--blue); margin-top: 1px;
+}
+.trust-title { font-weight: 500; font-size: .875rem; color: var(--text); margin-bottom: 2px; }
+.trust-desc { font-size: .78rem; color: var(--text-3); line-height: 1.5; }
+
+/* ── Form fields ── */
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label {
+  font-size: .72rem; font-weight: 500;
+  text-transform: uppercase; letter-spacing: .06em; color: var(--text-3);
+}
+.field input, .notes-ta {
+  padding: 9px 12px;
+  background: var(--bg-2); border: 1px solid var(--border-2);
+  border-radius: var(--r-sm);
+  font-family: 'Geist', sans-serif; font-size: .875rem; color: var(--text);
+  outline: none; transition: border-color .15s, box-shadow .15s;
+}
+.field input:focus, .notes-ta:focus {
+  border-color: rgba(59,130,246,.5);
+  box-shadow: 0 0 0 3px rgba(59,130,246,.1);
+}
+.notes-ta { width: 100%; min-height: 110px; resize: vertical; line-height: 1.6; }
+.notes-ta::placeholder { color: var(--text-3); }
+
+/* ── Page header ── */
+.page-hdr {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 28px; gap: 12px; flex-wrap: wrap;
+}
+.page-hdr-left { display: flex; align-items: center; gap: 12px; }
+.back-btn {
+  width: 34px; height: 34px;
+  border-radius: var(--r-sm);
+  background: var(--bg-2); border: 1px solid var(--border-2);
+  color: var(--text-2); cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all .15s;
+}
+.back-btn:hover { background: var(--bg-3); color: var(--text); }
+.page-title { font-weight: 600; font-size: 1.35rem; letter-spacing: -.02em; color: var(--text); }
+.page-subtitle { font-size: .75rem; color: var(--text-3); margin-top: 2px; }
+
+/* ── Proof banner ── */
+.proof-banner {
+  background: linear-gradient(135deg, rgba(29,78,216,.2) 0%, rgba(59,130,246,.08) 100%);
+  border: 1px solid rgba(59,130,246,.2);
+  border-radius: var(--r);
+  padding: 16px 20px;
+  display: flex; align-items: center; gap: 14px;
+  margin-bottom: 28px;
+}
+.proof-banner-icon { color: var(--blue); flex-shrink: 0; }
+.proof-banner-text { font-size: .83rem; color: var(--text-2); line-height: 1.5; }
+.proof-banner-text strong { color: var(--text); font-weight: 500; }
+
+/* ── Section heading ── */
+.section-hdr {
+  display: flex; align-items: center; gap: 8px;
+  font-size: .72rem; font-weight: 500;
+  text-transform: uppercase; letter-spacing: .08em;
+  color: var(--text-3); margin-bottom: 14px;
+}
+.section-hdr::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+/* ── Stats bar ── */
+.stats-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+.stat-pill {
+  display: flex; align-items: center; gap: 6px;
+  padding: 6px 12px;
+  background: var(--bg-1); border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  font-size: .78rem; color: var(--text-2);
+}
+.stat-pill strong { color: var(--text); font-weight: 600; }
+
+/* ── Project grid ── */
+.proj-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+}
+.proj-card {
+  background: var(--bg-1); border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 20px; cursor: pointer;
+  transition: border-color .2s, box-shadow .2s, transform .2s;
+  position: relative; overflow: hidden;
+}
+.proj-card::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(59,130,246,.04) 0%, transparent 60%);
+  opacity: 0; transition: opacity .2s;
+}
+.proj-card:hover { border-color: rgba(59,130,246,.35); box-shadow: 0 0 0 1px rgba(59,130,246,.1), var(--shadow); transform: translateY(-1px); }
+.proj-card:hover::before { opacity: 1; }
+.proj-card-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 14px; }
+.proj-icon-wrap {
+  width: 38px; height: 38px;
+  background: var(--blue-dim); border: 1px solid rgba(59,130,246,.2);
+  border-radius: var(--r-sm);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--blue);
+}
+.proj-del-btn {
+  width: 28px; height: 28px;
+  border-radius: 6px; background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-3); cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; transition: all .15s;
+}
+.proj-card:hover .proj-del-btn { opacity: 1; }
+.proj-del-btn:hover { background: var(--red-dim); color: var(--red); border-color: rgba(239,68,68,.2); }
+.proj-name { font-weight: 600; font-size: .95rem; letter-spacing: -.01em; color: var(--text); margin-bottom: 4px; }
+.proj-meta { font-size: .75rem; color: var(--text-3); }
+.proj-footer {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-top: 14px; padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+.proj-stat { display: flex; align-items: center; gap: 5px; font-size: .75rem; color: var(--text-3); }
+
+/* ── Badges ── */
+.badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 3px 9px; border-radius: 99px;
+  font-size: .72rem; font-weight: 500;
+  background: var(--bg-2); border: 1px solid var(--border);
+  color: var(--text-3);
+}
+.badge.green { background: var(--green-dim); border-color: rgba(16,185,129,.2); color: var(--green); }
+.badge.blue  { background: var(--blue-dim);  border-color: rgba(59,130,246,.2);  color: var(--blue); }
+
+/* ── Upload zone ── */
+.upload-zone {
+  border: 1.5px dashed var(--border-2);
+  border-radius: var(--r);
+  padding: 28px; text-align: center;
+  cursor: pointer; transition: all .2s;
+  margin-bottom: 24px;
+}
+.upload-zone:hover, .upload-zone.drag {
+  border-color: var(--blue); background: var(--blue-dim);
+}
+.upload-zone-icon { color: var(--text-3); margin-bottom: 8px; transition: color .2s; }
+.upload-zone:hover .upload-zone-icon, .upload-zone.drag .upload-zone-icon { color: var(--blue); }
+.upload-zone-title { font-size: .875rem; font-weight: 500; color: var(--text-2); margin-bottom: 3px; }
+.upload-zone-sub { font-size: .75rem; color: var(--text-3); }
+
+/* ── Photo grid ── */
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 10px;
+}
+.photo-card {
+  background: var(--bg-1); border: 1px solid var(--border);
+  border-radius: var(--r); overflow: hidden;
+  transition: border-color .15s, box-shadow .15s;
+}
+.photo-card:hover { border-color: var(--border-2); box-shadow: var(--shadow); }
+.photo-thumb {
+  position: relative; aspect-ratio: 1;
+  background: var(--bg-2); overflow: hidden;
+}
+.photo-thumb img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: transform .25s;
+}
+.photo-card:hover .photo-thumb img { transform: scale(1.04); }
+.photo-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,.55) 0%, transparent 50%);
+  opacity: 0; transition: opacity .2s; pointer-events: none;
+}
+.photo-card:hover .photo-overlay { opacity: 1; }
+.photo-actions {
+  position: absolute; top: 7px; right: 7px;
+  display: flex; flex-direction: column; gap: 5px;
+  opacity: 0; transition: opacity .15s;
+}
+.photo-card:hover .photo-actions { opacity: 1; }
+.photo-action-btn {
+  width: 28px; height: 28px; border-radius: 6px;
+  background: rgba(10,11,13,.75);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,.12);
+  color: #fff; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background .15s; text-decoration: none;
+}
+.photo-action-btn:hover { background: rgba(10,11,13,.92); }
+.photo-action-btn.dl:hover { background: var(--blue); border-color: var(--blue); }
+.photo-action-btn.del:hover { background: var(--red); border-color: var(--red); }
+.photo-meta { padding: 8px 10px 10px; border-top: 1px solid var(--border); }
+.photo-label-row { display: flex; align-items: center; gap: 4px; }
+.photo-label-inp {
+  flex: 1; min-width: 0; background: transparent;
+  border: none; outline: none;
+  font-family: 'Geist', sans-serif; font-size: .78rem; font-weight: 500;
+  color: var(--text-2); padding: 3px 5px; border-radius: 5px;
+  transition: background .15s, color .15s;
+}
+.photo-label-inp::placeholder { color: var(--text-3); }
+.photo-label-inp:focus { background: var(--bg-3); color: var(--text); outline: 1px solid rgba(59,130,246,.4); }
+.photo-notes-btn {
+  width: 24px; height: 24px; border-radius: 5px; border: none;
+  background: transparent; color: var(--text-3); cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background .15s, color .15s; flex-shrink: 0;
+}
+.photo-notes-btn:hover { background: var(--bg-3); color: var(--text-2); }
+.photo-notes-btn.active { color: var(--blue); }
+.photo-date { font-size: .68rem; color: var(--text-3); margin-top: 4px; padding-left: 5px; }
+
+/* ── Empty state ── */
+.empty-state { grid-column: 1/-1; padding: 64px 20px; text-align: center; }
+.empty-icon { color: var(--text-3); margin-bottom: 14px; }
+.empty-title { font-weight: 600; font-size: 1rem; letter-spacing: -.01em; color: var(--text-2); margin-bottom: 6px; }
+.empty-sub { font-size: .83rem; color: var(--text-3); }
+
+/* ── Modal ── */
+.backdrop {
+  display: none;
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,.65);
+  backdrop-filter: blur(4px);
+  align-items: center; justify-content: center;
+  z-index: 200; padding: 20px;
+  animation: fadeIn .15s ease;
+}
+.backdrop.open { display: flex; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.modal {
+  background: var(--bg-1); border: 1px solid var(--border-2);
+  border-radius: 14px; box-shadow: var(--shadow-lg);
+  padding: 28px; width: 100%; max-width: 440px;
+  animation: slideUp .18s ease;
+}
+.modal.wide { max-width: 500px; }
+@keyframes slideUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.modal-title { font-weight: 600; font-size: 1.05rem; letter-spacing: -.01em; margin-bottom: 18px; }
+.modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 20px; }
+.modal-photo-preview { display: flex; gap: 12px; margin-bottom: 16px; align-items: center; }
+.modal-photo-preview img { width: 56px; height: 56px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border-2); flex-shrink: 0; }
+.modal-photo-name { font-weight: 500; font-size: .875rem; }
+.modal-photo-date { font-size: .75rem; color: var(--text-3); margin-top: 2px; }
+
+@media (max-width: 700px) {
+  #screen-login { flex-direction: column; }
+  .login-right { display: none; }
+  .login-left { padding: 40px 24px; border-right: none; border-bottom: 1px solid var(--border); }
+  .login-headline { font-size: 1.8rem; }
+  .page { padding: 24px 16px; }
+  .photo-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════ LOGIN ═══════════ -->
+<div id="screen-login" class="screen">
+  <div class="login-left">
+    <div class="login-logo">
+      <div class="login-logo-mark">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <span class="login-logo-name">JobVault</span>
+    </div>
+    <div class="login-headline">Every photo<br>is proof.</div>
+    <div class="login-sub">Protect your business with documented jobsite records. Sign in to access your project evidence vault.</div>
+    <div class="login-form">
+      <div class="field"><label>Username</label><input id="login-username" type="text" placeholder="Enter your username" /></div>
+      <div class="field"><label>Password</label><input id="login-password" type="password" placeholder="Enter your password" /></div>
+      <button class="btn btn-primary" id="login-btn" style="width:100%;justify-content:center;padding:10px;">Sign In to JobVault</button>
+    </div>
+    <div class="login-hint">Enter any credentials to continue.</div>
+  </div>
+  <div class="login-right">
+    <div class="trust-header">
+      <div class="trust-header-eyebrow">Built for Contractors</div>
+      <div class="trust-header-title">Settle disputes<br>with confidence.</div>
+    </div>
+    <div class="trust-list">
+      <div class="trust-item">
+        <div class="trust-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div><div class="trust-title">Dispute-ready documentation</div><div class="trust-desc">Never lose evidence of completed work. Every upload is timestamped and organized by project.</div></div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 11H5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2z"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+        <div><div class="trust-title">Your records, always safe</div><div class="trust-desc">Secure, persistent storage for all your jobsite photos and notes — ready when you need them most.</div></div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+        <div><div class="trust-title">When questions arise, photos speak</div><div class="trust-desc">Before-and-after records, labeled photos, and detailed notes give you the full picture.</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ PROJECTS ═══════════ -->
+<div id="screen-projects" class="screen">
+  <nav>
+    <div class="nav-logo" id="nav-logo-projects">
+      <div class="nav-logo-mark"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+      <span class="nav-logo-name">JobVault</span>
+    </div>
+    <div class="nav-right">
+      <span class="nav-user" id="nav-user-projects"></span>
+      <button class="btn btn-ghost btn-icon" id="logout-btn-projects" title="Log out">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+      </button>
+    </div>
+  </nav>
+  <div class="page">
+    <div class="page-hdr">
+      <div>
+        <div class="page-title">Projects</div>
+        <div class="page-subtitle" id="projects-subtitle"></div>
+      </div>
+      <button class="btn btn-primary" id="new-project-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+        New Project
+      </button>
+    </div>
+    <div id="proof-banner-projects" class="proof-banner" style="display:none;">
+      <div class="proof-banner-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+      <div class="proof-banner-text"><strong>Never lose evidence of completed work.</strong> Your documented records are ready to settle disputes, verify scope, and protect your business.</div>
+    </div>
+    <div class="section-hdr">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+      Active Projects
+    </div>
+    <div class="proj-grid" id="proj-grid"></div>
+  </div>
+</div>
+
+<!-- ═══════════ PROJECT DETAIL ═══════════ -->
+<div id="screen-project" class="screen">
+  <nav>
+    <div class="nav-logo" id="nav-logo-project">
+      <div class="nav-logo-mark"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+      <span class="nav-logo-name">JobVault</span>
+    </div>
+    <div class="nav-right">
+      <span class="nav-user" id="nav-user-project"></span>
+      <button class="btn btn-ghost btn-icon" id="logout-btn-project" title="Log out">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+      </button>
+    </div>
+  </nav>
+  <div class="page">
+    <div class="page-hdr">
+      <div class="page-hdr-left">
+        <button class="back-btn" id="back-btn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 5l-7 7 7 7"/></svg>
+        </button>
+        <div>
+          <div class="page-title" id="project-title"></div>
+          <div class="page-subtitle" id="project-subtitle"></div>
+        </div>
+      </div>
+      <button class="btn btn-primary" id="upload-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></svg>
+        Upload Photos
+      </button>
+      <input type="file" id="file-input" multiple accept="image/*" style="display:none;" />
+    </div>
+
+    <div class="proof-banner">
+      <div class="proof-banner-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+      <div class="proof-banner-text"><strong>Protect your business with documented jobsite records.</strong> Photos are timestamped at upload. Labels and notes help you build an airtight record of every job.</div>
+    </div>
+
+    <div class="upload-zone" id="upload-zone">
+      <div class="upload-zone-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+      </div>
+      <div class="upload-zone-title">Drop photos here or click to browse</div>
+      <div class="upload-zone-sub">JPG, PNG, HEIC — each photo timestamped automatically</div>
+    </div>
+
+    <div id="stats-bar" class="stats-bar" style="display:none;"></div>
+    <div id="photos-section" style="display:none;">
+      <div class="section-hdr">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3z"/><path d="M14 3h7v7h-7z"/><path d="M14 14h7v7h-7z"/><path d="M3 14h7v7H3z"/></svg>
+        Project Photos
+      </div>
+      <div class="photo-grid" id="photo-grid"></div>
+    </div>
+    <div id="photos-empty" class="empty-state" style="display:none;">
+      <div class="empty-icon"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div>
+      <div class="empty-title">No photos yet</div>
+      <div class="empty-sub">Upload your first photo to start building your project record.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ MODALS ═══════════ -->
+
+<!-- New Project -->
+<div class="backdrop" id="modal-new-project">
+  <div class="modal" id="modal-new-project-box">
+    <div class="modal-title">New Project</div>
+    <div class="field">
+      <label>Project Name</label>
+      <input id="new-project-input" type="text" placeholder="e.g. 123 Main St — Kitchen Remodel" />
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="cancel-new-project">Cancel</button>
+      <button class="btn btn-primary" id="confirm-new-project">Create Project</button>
+    </div>
+  </div>
+</div>
+
+<!-- Delete Project -->
+<div class="backdrop" id="modal-delete-project">
+  <div class="modal" id="modal-delete-project-box">
+    <div class="modal-title">Delete Project?</div>
+    <p id="delete-project-msg" style="font-size:.875rem;color:var(--text-2);line-height:1.6;"></p>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="cancel-delete-project">Cancel</button>
+      <button class="btn btn-danger" id="confirm-delete-project">Delete Project</button>
+    </div>
+  </div>
+</div>
+
+<!-- Photo Notes -->
+<div class="backdrop" id="modal-notes">
+  <div class="modal wide" id="modal-notes-box">
+    <div class="modal-title">Photo Notes</div>
+    <div class="modal-photo-preview" id="notes-photo-preview"></div>
+    <textarea class="notes-ta" id="notes-textarea" placeholder="Document observations, measurements, damage, conditions, follow-up actions…"></textarea>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="cancel-notes">Cancel</button>
+      <button class="btn btn-primary" id="save-notes">Save Notes</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ─── State ───────────────────────────────────────────────────────────────────
+let state = {
+  user: null,
+  projects: [],
+  currentProjectId: null,
+  pendingDeleteId: null,
+  pendingNotesId: null,
+};
+
+// ─── Persistence ─────────────────────────────────────────────────────────────
+function loadData() {
+  try { state.projects = JSON.parse(localStorage.getItem('jv-projects') || '[]'); } catch { state.projects = []; }
+}
+function saveData() {
+  localStorage.setItem('jv-projects', JSON.stringify(state.projects));
+}
+
+// ─── Helpers ─────────────────────────────────────────────────────────────────
+const fmt = d => new Date(d).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+const nowISO = () => new Date().toISOString();
+const $ = id => document.getElementById(id);
+
+function currentProject() {
+  return state.projects.find(p => p.id === state.currentProjectId) || null;
+}
+
+function svgIcon(paths, size = 15) {
+  const pathsArr = Array.isArray(paths) ? paths : [paths];
+  return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${pathsArr.map(d => `<path d="${d}"/>`).join('')}</svg>`;
+}
+
+const ICONS = {
+  shield:   ['M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'],
+  folder:   ['M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z'],
+  trash:    ['M3 6h18','M8 6V4h8v2','M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6'],
+  image:    ['M21 19V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2z','M8.5 10a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z','M21 15l-5-5L5 21'],
+  clock:    ['M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z','M12 6v6l4 2'],
+  check:    ['M20 6L9 17l-5-5'],
+  notes:    ['M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z','M14 2v6h6','M16 13H8','M16 17H8','M10 9H8'],
+  download: ['M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4','M7 10l5 5 5-5','M12 15V3'],
+};
+
+// ─── Routing / screens ───────────────────────────────────────────────────────
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  $(id).classList.add('active');
+}
+
+// ─── Render ───────────────────────────────────────────────────────────────────
+function renderProjects() {
+  const totalPhotos = state.projects.reduce((a, p) => a + p.photos.length, 0);
+  $('projects-subtitle').textContent = `${state.projects.length} project${state.projects.length !== 1 ? 's' : ''} · ${totalPhotos} photo${totalPhotos !== 1 ? 's' : ''} documented`;
+  $('nav-user-projects').textContent = state.user;
+  $('proof-banner-projects').style.display = state.projects.length > 0 ? 'flex' : 'none';
+
+  const grid = $('proj-grid');
+  if (state.projects.length === 0) {
+    grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">
+      <div class="empty-icon">${svgIcon(ICONS.folder, 40)}</div>
+      <div class="empty-title">No projects yet</div>
+      <div class="empty-sub">Create your first project to start documenting jobsite records.</div>
+    </div>`;
+    return;
+  }
+
+  grid.innerHTML = state.projects.map(p => `
+    <div class="proj-card" data-id="${p.id}">
+      <div class="proj-card-top">
+        <div class="proj-icon-wrap">${svgIcon(ICONS.folder, 17)}</div>
+        <button class="proj-del-btn" data-del="${p.id}" title="Delete project">${svgIcon(ICONS.trash, 14)}</button>
+      </div>
+      <div class="proj-name">${escHtml(p.name)}</div>
+      <div class="proj-meta">${p.updatedAt ? 'Updated ' + fmt(p.updatedAt) : 'Created ' + fmt(p.createdAt)}</div>
+      <div class="proj-footer">
+        <div class="proj-stat">${svgIcon(ICONS.image, 13)} ${p.photos.length} photo${p.photos.length !== 1 ? 's' : ''}</div>
+        ${p.photos.length > 0
+          ? `<span class="badge green">${svgIcon(ICONS.check, 11)} Documented</span>`
+          : `<span class="badge">No photos</span>`}
+      </div>
+    </div>
+  `).join('');
+
+  grid.querySelectorAll('.proj-card').forEach(card => {
+    card.addEventListener('click', e => {
+      if (e.target.closest('[data-del]')) return;
+      openProject(card.dataset.id);
+    });
+  });
+  grid.querySelectorAll('[data-del]').forEach(btn => {
+    btn.addEventListener('click', e => { e.stopPropagation(); confirmDeleteProject(btn.dataset.del); });
+  });
+}
+
+function renderProject() {
+  const proj = currentProject();
+  if (!proj) return;
+  $('nav-user-project').textContent = state.user;
+  $('project-title').textContent = proj.name;
+  $('project-subtitle').textContent = proj.updatedAt ? `Updated ${fmt(proj.updatedAt)}` : `Created ${fmt(proj.createdAt)}`;
+
+  const photos = proj.photos;
+  const statsBar = $('stats-bar');
+  const photosSection = $('photos-section');
+  const photosEmpty = $('photos-empty');
+
+  if (photos.length === 0) {
+    statsBar.style.display = 'none';
+    photosSection.style.display = 'none';
+    photosEmpty.style.display = 'block';
+  } else {
+    photosEmpty.style.display = 'none';
+    statsBar.style.display = 'flex';
+    statsBar.innerHTML = `
+      <div class="stat-pill">${svgIcon(ICONS.image, 13)} <strong>${photos.length}</strong> photo${photos.length !== 1 ? 's' : ''}</div>
+      <div class="stat-pill">${svgIcon(ICONS.clock, 13)} Last upload ${fmt(photos[0].uploadedAt)}</div>
+    `;
+    photosSection.style.display = 'block';
+    const grid = $('photo-grid');
+    grid.innerHTML = photos.map(ph => `
+      <div class="photo-card" data-photo-id="${ph.id}">
+        <div class="photo-thumb">
+          <img src="${ph.src}" alt="${escHtml(ph.label || ph.name)}" loading="lazy" />
+          <div class="photo-overlay"></div>
+          <div class="photo-actions">
+            <a class="photo-action-btn dl" href="${ph.src}" download="${escHtml(ph.label ? ph.label + '.jpg' : ph.name)}" title="Download">${svgIcon(ICONS.download, 13)}</a>
+            <button class="photo-action-btn del" data-del-photo="${ph.id}" title="Delete">${svgIcon(ICONS.trash, 13)}</button>
+          </div>
+        </div>
+        <div class="photo-meta">
+          <div class="photo-label-row">
+            <input class="photo-label-inp" data-label-id="${ph.id}" value="${escHtml(ph.label || '')}" placeholder="Add label…" maxlength="80" />
+            <button class="photo-notes-btn${ph.notes ? ' active' : ''}" data-notes-id="${ph.id}" title="${ph.notes ? 'Edit notes' : 'Add notes'}">${svgIcon(ICONS.notes, 13)}</button>
+          </div>
+          ${ph.uploadedAt ? `<div class="photo-date">Uploaded ${fmt(ph.uploadedAt)}</div>` : ''}
+        </div>
+      </div>
+    `).join('');
+
+    grid.querySelectorAll('[data-del-photo]').forEach(btn => {
+      btn.addEventListener('click', () => deletePhoto(btn.dataset.delPhoto));
+    });
+    grid.querySelectorAll('.photo-label-inp').forEach(inp => {
+      inp.addEventListener('input', () => updatePhotoField(inp.dataset.labelId, 'label', inp.value));
+    });
+    grid.querySelectorAll('.photo-notes-btn').forEach(btn => {
+      btn.addEventListener('click', () => openNotesModal(btn.dataset.notesId));
+    });
+  }
+}
+
+// ─── Actions ─────────────────────────────────────────────────────────────────
+function escHtml(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function login() {
+  const u = $('login-username').value.trim();
+  const p = $('login-password').value;
+  if (!u || !p) return;
+  state.user = u;
+  showScreen('screen-projects');
+  renderProjects();
+}
+
+function logout() {
+  state.user = null;
+  state.currentProjectId = null;
+  showScreen('screen-login');
+  $('login-username').value = '';
+  $('login-password').value = '';
+}
+
+function openProject(id) {
+  state.currentProjectId = id;
+  showScreen('screen-project');
+  renderProject();
+}
+
+function goToProjects() {
+  state.currentProjectId = null;
+  showScreen('screen-projects');
+  renderProjects();
+}
+
+function createProject() {
+  const name = $('new-project-input').value.trim();
+  if (!name) return;
+  const p = { id: Date.now().toString(), name, photos: [], createdAt: nowISO(), updatedAt: null };
+  state.projects.unshift(p);
+  saveData();
+  closeModal('modal-new-project');
+  $('new-project-input').value = '';
+  renderProjects();
+}
+
+function confirmDeleteProject(id) {
+  state.pendingDeleteId = id;
+  const proj = state.projects.find(p => p.id === id);
+  $('delete-project-msg').innerHTML = `<strong style="color:var(--text)">${escHtml(proj.name)}</strong> and all its documented photos will be permanently deleted. This cannot be undone.`;
+  openModal('modal-delete-project');
+}
+
+function deleteProject() {
+  if (!state.pendingDeleteId) return;
+  state.projects = state.projects.filter(p => p.id !== state.pendingDeleteId);
+  state.pendingDeleteId = null;
+  saveData();
+  closeModal('modal-delete-project');
+  renderProjects();
+}
+
+function processFiles(files) {
+  const proj = currentProject();
+  if (!proj) return;
+  Array.from(files).forEach(file => {
+    if (!file.type.startsWith('image/')) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+      const ts = nowISO();
+      const photo = { id: Date.now().toString() + Math.random(), src: e.target.result, name: file.name, uploadedAt: ts, label: '', notes: '' };
+      proj.photos.unshift(photo);
+      proj.updatedAt = ts;
+      saveData();
+      renderProject();
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function deletePhoto(id) {
+  const proj = currentProject();
+  if (!proj) return;
+  proj.photos = proj.photos.filter(ph => ph.id !== id);
+  saveData();
+  renderProject();
+}
+
+function updatePhotoField(photoId, field, value) {
+  const proj = currentProject();
+  if (!proj) return;
+  const photo = proj.photos.find(ph => ph.id === photoId);
+  if (photo) { photo[field] = value; saveData(); }
+}
+
+function openNotesModal(photoId) {
+  const proj = currentProject();
+  if (!proj) return;
+  const photo = proj.photos.find(ph => ph.id === photoId);
+  if (!photo) return;
+  state.pendingNotesId = photoId;
+  $('notes-textarea').value = photo.notes || '';
+  $('notes-photo-preview').innerHTML = `
+    <img src="${photo.src}" alt="" />
+    <div>
+      <div class="modal-photo-name">${escHtml(photo.label || 'Unlabeled photo')}</div>
+      <div class="modal-photo-date">${photo.uploadedAt ? fmt(photo.uploadedAt) : ''}</div>
+    </div>
+  `;
+  openModal('modal-notes');
+  setTimeout(() => $('notes-textarea').focus(), 50);
+}
+
+function saveNotes() {
+  if (!state.pendingNotesId) return;
+  const notes = $('notes-textarea').value;
+  updatePhotoField(state.pendingNotesId, 'notes', notes);
+  state.pendingNotesId = null;
+  closeModal('modal-notes');
+  renderProject();
+}
+
+// ─── Modal helpers ────────────────────────────────────────────────────────────
+function openModal(id) { $(id).classList.add('open'); }
+function closeModal(id) { $(id).classList.remove('open'); }
+
+// ─── Event listeners ──────────────────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  loadData();
+  showScreen('screen-login');
+
+  // Login
+  $('login-btn').addEventListener('click', login);
+  $('login-username').addEventListener('keydown', e => e.key === 'Enter' && login());
+  $('login-password').addEventListener('keydown', e => e.key === 'Enter' && login());
+
+  // Logout
+  $('logout-btn-projects').addEventListener('click', logout);
+  $('logout-btn-project').addEventListener('click', logout);
+
+  // Nav logo → projects
+  $('nav-logo-project').addEventListener('click', goToProjects);
+
+  // Back button
+  $('back-btn').addEventListener('click', goToProjects);
+
+  // New project
+  $('new-project-btn').addEventListener('click', () => {
+    $('new-project-input').value = '';
+    openModal('modal-new-project');
+    setTimeout(() => $('new-project-input').focus(), 50);
+  });
+  $('cancel-new-project').addEventListener('click', () => closeModal('modal-new-project'));
+  $('confirm-new-project').addEventListener('click', createProject);
+  $('new-project-input').addEventListener('keydown', e => e.key === 'Enter' && createProject());
+  $('modal-new-project').addEventListener('click', e => { if (e.target === $('modal-new-project')) closeModal('modal-new-project'); });
+
+  // Delete project
+  $('cancel-delete-project').addEventListener('click', () => { state.pendingDeleteId = null; closeModal('modal-delete-project'); });
+  $('confirm-delete-project').addEventListener('click', deleteProject);
+  $('modal-delete-project').addEventListener('click', e => { if (e.target === $('modal-delete-project')) closeModal('modal-delete-project'); });
+
+  // Upload
+  $('upload-btn').addEventListener('click', () => $('file-input').click());
+  $('file-input').addEventListener('change', e => { processFiles(e.target.files); e.target.value = ''; });
+
+  // Upload zone drag/drop/click
+  const zone = $('upload-zone');
+  zone.addEventListener('click', () => $('file-input').click());
+  zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('drag'); });
+  zone.addEventListener('dragleave', () => zone.classList.remove('drag'));
+  zone.addEventListener('drop', e => { e.preventDefault(); zone.classList.remove('drag'); processFiles(e.dataTransfer.files); });
+
+  // Notes modal
+  $('cancel-notes').addEventListener('click', () => { state.pendingNotesId = null; closeModal('modal-notes'); });
+  $('save-notes').addEventListener('click', saveNotes);
+  $('modal-notes').addEventListener('click', e => { if (e.target === $('modal-notes')) closeModal('modal-notes'); });
+});
+</script>
+</body>
+</html>
